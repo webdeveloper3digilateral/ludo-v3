@@ -1,0 +1,21 @@
+CREATE TABLE `pawns` (
+  `id` varchar(36) NOT NULL DEFAULT (uuid()),
+  `boardId` int unsigned NOT NULL,
+  `playerId` varchar(36) NOT NULL,
+  `type` enum('main','base','home','center') DEFAULT NULL,
+  `color` enum('red','blue','green','yellow') DEFAULT NULL,
+  `prevPosition` varchar(36) DEFAULT '-1',
+  `currentPosition` varchar(36) DEFAULT '0',
+  `isSafe` tinyint(1) DEFAULT '0',
+  `moves` int DEFAULT '0',
+  `kills` int DEFAULT '0',
+  `hasHeart` tinyint(1) DEFAULT '0',
+  `movesLost` int DEFAULT '0',
+  `lastMovedAt` datetime(3) DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  KEY `idx_player_board` (`playerId`,`boardId`),
+  KEY `idx_playerId` (`playerId`),
+  KEY `pawns_ibfk_1` (`boardId`),
+  CONSTRAINT `pawns_ibfk_1` FOREIGN KEY (`boardId`) REFERENCES `boards` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `pawns_ibfk_2` FOREIGN KEY (`playerId`) REFERENCES `flms` (`flmId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci

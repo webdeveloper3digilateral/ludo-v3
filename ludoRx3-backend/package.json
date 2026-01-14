@@ -1,0 +1,31 @@
+{
+  "name": "ludo-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "dev": "npx nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.3",
+    "node-cron": "^4.2.1",
+    "obscenity": "^0.4.5",
+    "path": "^0.12.7",
+    "socket.io": "^4.8.1",
+    "uuid": "^13.0.0",
+    "web-push": "^3.6.7",
+    "xlsx": "^0.18.5"
+  }
+}
